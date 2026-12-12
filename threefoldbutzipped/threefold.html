@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Threefold – Cube Timer & Daily Trio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Chivo+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><span class="mark" id="mark"></span>Threefold</div>
+ <nav role="tablist"><button role="tab" data-t="timer">Timer</button><button role="tab" data-t="daily">Daily Trio</button><button role="tab" data-t="learn">CFOP Guide</button></nav>
+</header>
+
+<section id="timer">
+ <span class="tag" id="modeTag">Free solve</span>
+ <div class="scr" id="scr"></div>
+ <div id="pad" data-s="idle" role="button" tabindex="0" aria-label="Timer pad. Hold, then release to start.">
+  <div class="stk" id="stk"></div><div id="time">0.00</div>
+  <div class="hint" id="hint">Hold space (or press and hold here) until it turns green, then release.</div>
+ </div>
+ <div class="row">
+  <button class="btn" id="bNew">New scramble</button><button class="btn" id="bP2">+2</button><button class="btn" id="bDnf">DNF</button><button class="btn" id="bDel">Delete last</button>
+  <label class="btn">Inspection <select id="insp" style="font:inherit;background:none;color:inherit;border:0"><option value="0">Off</option><option value="8">8s</option><option value="15">15s</option></select></label>
+ </div>
+ <div class="stats" id="stats"></div>
+ <div class="card"><h3>Recent solves</h3><div class="list" id="list"></div><div class="row" style="justify-content:flex-start"><button class="btn" id="bClr">Clear session</button></div></div>
+</section>
+
+<section id="daily" hidden>
+ <div class="top"><div><h2>Daily Trio</h2><div class="hint" id="dInfo"></div></div>
+  <div><div class="hint" id="lvl"></div><div class="xp"><i id="xpb"></i></div></div></div>
+ <div class="trio" id="trio"></div>
+ <p class="hint">Everyone gets the same three scrambles each day. One attempt per challenge, so make it count. Finish all three for a 50 XP bonus and keep your streak alive.</p>
+</section>
+
+<section id="learn" hidden>
+ <h2>CFOP Guide</h2><div class="pills" id="lvl2"></div>
+ <p class="hint">Start with the beginner path, then move to advanced. Every algorithm has a picture of its case and a setup: apply it to a solved cube to see the exact case, or send it to the timer.</p>
+ <div class="pills" id="pills" role="tablist"></div>
+ <div class="card les" id="les"></div>
+</section>
+
+<footer>Coming next: 2x2 and 4x4, case trainers, cloud sync, friends’ leaderboards, and more. Your times and progress are saved in this browser.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

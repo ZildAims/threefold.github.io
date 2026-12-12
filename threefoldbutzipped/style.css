@@ -1,0 +1,53 @@
+:root{--bg:#EEF1F7;--card:#fff;--ink:#14203A;--mut:#5B6785;--line:#D6DCEA;--acc:#2F6FED;--good:#1E9E62;--warn:#E08A00;--bad:#D93B41;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1629;--card:#18213A;--ink:#EAF0FF;--mut:#9AA7C7;--line:#2A3556;--acc:#6C9BFF;--good:#34C98A;--warn:#F5A623;--bad:#FF6B70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1629;--card:#18213A;--ink:#EAF0FF;--mut:#9AA7C7;--line:#2A3556;--acc:#6C9BFF;--good:#34C98A;--warn:#F5A623;--bad:#FF6B70;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:8px 0 16px}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.mark{display:grid;grid-template-columns:repeat(3,9px);gap:2px}.mark i{width:9px;height:9px;border-radius:2px}
+nav{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:14px;border:1px solid var(--line)}
+button{font:inherit;color:inherit;cursor:pointer}
+nav button{border:0;background:none;padding:8px 16px;border-radius:10px;font-weight:600;color:var(--mut)}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;font-weight:600}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.scr{font:700 clamp(17px,3.2vw,24px)/1.5 "Chivo Mono",monospace;text-align:center;padding:6px 8px 14px;overflow-wrap:anywhere}
+.tag{display:block;text-align:center;color:var(--mut);font-size:14px;margin-bottom:2px}
+#pad{touch-action:manipulation;user-select:none;-webkit-user-select:none;text-align:center;padding:28px 10px 22px;min-height:min(46vh,340px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:18px;background:var(--card);border:2px solid var(--line);cursor:pointer}
+.stk{display:grid;grid-template-columns:repeat(3,16px);gap:4px}.stk i{width:16px;height:16px;border-radius:4px;background:var(--c);transition:background .15s}
+#pad[data-s=hold] .stk i{background:var(--bad)}#pad[data-s=ready] .stk i{background:var(--good)}#pad[data-s=insp] .stk i{background:var(--warn)}#pad[data-s=run] .stk i{background:var(--acc)}
+#pad[data-s=ready]{border-color:var(--good)}#pad[data-s=hold]{border-color:var(--bad)}
+#time{font:700 clamp(64px,19vw,150px)/1 "Chivo Mono",monospace;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#pad[data-s=ready] #time{color:var(--good)}#pad[data-s=hold] #time{color:var(--bad)}#pad[data-s=insp] #time{color:var(--warn)}
+.hint{color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stats b{display:block;font:700 22px "Chivo Mono",monospace}.stats span{color:var(--mut);font-size:14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:10px}
+.list div{display:flex;justify-content:space-between;gap:6px;padding:6px 10px;border-radius:10px;background:var(--bg);font:500 15px "Chivo Mono",monospace}
+.list button{border:0;background:none;color:var(--mut)}
+h1,h2,h3{line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}h2{font-size:28px}h3{font-size:20px}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:14px}
+.xp{height:8px;background:var(--line);border-radius:6px;overflow:hidden;min-width:200px}.xp i{display:block;height:100%;background:var(--good)}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ch{display:flex;flex-direction:column;gap:8px;border-top:6px solid var(--c)}
+.ch code,.alg{font:500 15px/1.6 "Chivo Mono",monospace;overflow-wrap:anywhere}
+.done{color:var(--good);font:700 28px "Chivo Mono",monospace}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.pills button{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;font-weight:600}
+.pills button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.les p,.les li{max-width:68ch}.les ul{padding-left:20px}
+.algs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px}
+.ac{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.ac label{display:flex;gap:8px;align-items:center;font-weight:700}.ac small{color:var(--mut)}
+.alg{background:var(--bg);padding:8px 10px;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.pic{display:flex;justify-content:center}.pic svg{width:120px;height:120px;border-radius:12px}
+footer{color:var(--mut);font-size:14px;margin:28px 0 12px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
